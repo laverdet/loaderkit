@@ -7,7 +7,6 @@
 		// Visual indicator at 120 columns
 		{ "column": 120 },
 	],
-	"editor.tabSize": 4,
 	"editor.trimAutoWhitespace": true,
 	"eslint.codeActionsOnSave.rules": [
 		// This can change the semantic meaning of a condition without consulting the developer

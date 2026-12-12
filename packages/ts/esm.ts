@@ -2,7 +2,6 @@ import type { LoaderFileSystem, PackageJson, ResolutionConfig } from "./utility/
 import type { FileSystemSync } from "@loaderkit/resolve/fs";
 import type { LoadHookSync, ResolveHookSync } from "node:module";
 import type {} from "dynohot";
-import * as fs from "node:fs";
 import { resolveSync as cjsResolve } from "@loaderkit/resolve/cjs";
 import { resolveSync as esmResolve } from "@loaderkit/resolve/esm";
 import { transpileSource } from "./utility/esbuild.js";
@@ -181,9 +180,7 @@ export function makeResolveAndLoad(underlyingFileSystem: LoaderFileSystem) {
 			// us a bogus `file://` based on the current directory without looking for a file. In
 			// that case we just pass it along the loader chain so we're not to blame for the error
 			// that will probably bubble up.
-			try {
-				fs.accessSync(url, fs.constants.R_OK);
-			} catch {
+			if (!fileSystem.fileExists(url)) {
 				return nextResolve(specifier, context);
 			}
 			const packageMeta = resolvePackage(fileSystem, url);

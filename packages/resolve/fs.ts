@@ -27,12 +27,12 @@ export interface FileSystemSync {
 	readonly readLink: (path: URL) => string | undefined;
 }
 
-// From my limited testing on Windows, `fs.readlink` returns a full path to 'C:\whatever'. So
-// flipping the slashes and prefixing the fake root path is enough to get my sample pnpm project
-// working correctly.
 const normalizeWindowsLink = function(): (path: string) => string {
 	if (os.platform() === "win32") {
-		return path => `/${path.replaceAll("\\", "/")}`;
+		return path => {
+			const posix = path.replaceAll("\\", "/");
+			return /^[A-Za-z]:\//.test(posix) ? `/${posix}` : posix;
+		};
 	} else {
 		return path => path;
 	}

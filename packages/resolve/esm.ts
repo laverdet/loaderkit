@@ -810,17 +810,19 @@ export function *resolveDirectoryLinks(fs: FileSystemTask, path: URL): Task<URL>
 		const link = yield* fs.readLink(new URL(url.pathname.slice(0, -1), url));
 		if (link === undefined) {
 			return url;
-		} else if (link === "/") {
+		}
+		// Strip trailing slashes from the link, since we've already determined that this is a
+		// directory. Usually it will not have a trailing slash but that's up to whomever created
+		// the link.
+		const target = link.replace(/\/+$/, "") || "/";
+		if (target === "/") {
 			return new URL("/", url);
-		} else if (link.startsWith("/")) {
-			return yield* read(new URL(`${link}/`, url));
-		} else if (link.endsWith("..")) {
-			// `readlink` will never return a trailing slash (except for a root link), but the URL
-			// constructor will insert a trailing slash given ".", "..", etc. So this branch does
-			// not need a trailing slash.
-			return yield* read(new URL(`../${link}`, url));
+		} else if (target.startsWith("/")) {
+			return yield* read(new URL(`${target}/`, url));
+		} else if (target.endsWith("..")) {
+			return yield* read(new URL(`../${target}`, url));
 		} else {
-			return yield* read(new URL(`../${link}/`, url));
+			return yield* read(new URL(`../${target}/`, url));
 		}
 	};
 	return yield* read(path);

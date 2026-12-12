@@ -1,5 +1,11 @@
 # @loaderkit/ts
 
+## 2.2.2
+
+### Patch Changes
+
+- e517d51: fix failing resolve from non-existent path
+
 ## 2.2.1
 
 ### Patch Changes

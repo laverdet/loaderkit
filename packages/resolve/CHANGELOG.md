@@ -1,5 +1,12 @@
 # @loaderkit/resolve
 
+## 1.0.7
+
+### Patch Changes
+
+- a21dd53: Remove dependency on `@braidai/lang`
+- 391480c: Another fix for pnpm on Windows
+
 ## 1.0.6
 
 ### Patch Changes

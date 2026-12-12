@@ -182,11 +182,11 @@ export function makeResolveTypeScriptPackage(fs: LoaderFileSystem) {
 
 			// Make source location resolution config
 			const outputBase =
-			!compilerOptions.emitDeclarationOnly &&
-			!compilerOptions.noEmit &&
-			compilerOptions.outDir !== undefined
-				? makeLocation(compilerOptions.outDir, configPath)
-				: undefined;
+				!compilerOptions.emitDeclarationOnly &&
+				!compilerOptions.noEmit &&
+				compilerOptions.outDir !== undefined
+					? makeLocation(compilerOptions.outDir, configPath)
+					: undefined;
 			const sourceBase = function() {
 				if (compilerOptions.rootDirs) {
 					return makeLocation(compilerOptions.rootDirs[0]!, configPath);

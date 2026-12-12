@@ -1,9 +1,9 @@
 import type { FileSystemAsync, FileSystemSync, FileSystemTask } from "./fs.js";
-import type { Task } from "@braidai/lang/task/utility";
-import { begin, expect, task } from "@braidai/lang/task/task";
+import type { Task } from "./task/utility.js";
 import { makeFileSystemAsyncAdapter, makeFileSystemSyncAdapter } from "./adapter.js";
 import { defaultExtensions, loadAsDirectory, loadAsFile, loadIndex } from "./cjs.js";
 import { nodeCoreModules } from "./node-modules.js";
+import { begin, expect, task } from "./task/task.js";
 
 // https://nodejs.org/api/esm.html#resolution-and-loading-algorithm
 

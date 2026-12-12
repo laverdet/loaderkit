@@ -3,6 +3,8 @@
 	"compilerOptions": {
 		"outDir": "dist",
 		"rootDir": ".",
+		// Broken with Symbol
+		"isolatedDeclarations": false,
 	},
 	"references": [],
 }

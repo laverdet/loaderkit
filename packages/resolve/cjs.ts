@@ -1,10 +1,10 @@
 import type { Resolution } from "./esm.js";
 import type { FileSystemAsync, FileSystemSync, FileSystemTask } from "./fs.js";
-import type { Task } from "@braidai/lang/task/utility";
-import { begin, expect, task } from "@braidai/lang/task/task";
+import type { Task } from "./task/utility.js";
 import { makeFileSystemAsyncAdapter, makeFileSystemSyncAdapter } from "./adapter.js";
 import { esmFileFormat, lookupPackageScope, packageExportsResolve, packageImportsResolve, readPackageJson, resolveDirectoryLinks, resolveFileLinks } from "./esm.js";
 import { nodeCoreModules } from "./node-modules.js";
+import { begin, expect, task } from "./task/task.js";
 
 // https://nodejs.org/api/modules.html#all-together
 

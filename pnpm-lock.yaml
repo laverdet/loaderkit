@@ -36,11 +36,7 @@ importers:
         specifier: ^6.0.3
         version: 6.0.3
 
-  packages/resolve:
-    dependencies:
-      '@braidai/lang':
-        specifier: ^1.0.0
-        version: 1.0.0
+  packages/resolve: {}
 
   packages/ts:
     dependencies:

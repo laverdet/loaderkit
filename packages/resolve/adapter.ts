@@ -1,6 +1,6 @@
 import type { FileSystemAsync, FileSystemSync, FileSystemTask } from "./fs.js";
-import type { Task } from "@braidai/lang/task/utility";
-import { accept } from "@braidai/lang/task/utility";
+import type { Task } from "./task/utility.js";
+import { accept } from "./task/utility.js";
 
 export function makeTestFileSystem(files: Record<string, string>): FileSystemSync {
 	const checkProto = (url: URL) => {

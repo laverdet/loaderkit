@@ -1,4 +1,4 @@
-import type { Task } from "@braidai/lang/task/utility";
+import type { Task } from "./task/utility.js";
 import * as fsS from "node:fs";
 import * as fs from "node:fs/promises";
 import * as os from "node:os";

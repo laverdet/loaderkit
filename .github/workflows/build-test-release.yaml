@@ -1,0 +1,39 @@
+name: Build, Test, Release
+on: [ push ]
+
+concurrency: ${{ github.workflow }}-${{ github.ref }}
+
+jobs:
+  build-test-release:
+    name: Build, Test, Release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      pull-requests: write
+    steps:
+      # Setup
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v6
+        with:
+          cache: true
+
+      # Build & test
+      - run: |
+          pnpm install --frozen-lockfile
+          pnpm run -s build
+          pnpm run -s lint
+          pnpm run -r test
+
+      # Release
+      - if: github.repository == 'laverdet/loaderkit' && github.ref_name == 'main' && github.event_name == 'push'
+        id: publish
+        uses: changesets/action@v1
+        with:
+          publish: pnpm publish --no-git-checks --provenance --recursive
+      - if: steps.publish.outcome == 'skipped'
+        name: Publish [Dry Run]
+        run: pnpm publish --dry-run --no-git-checks --recursive

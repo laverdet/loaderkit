@@ -1,4 +1,4 @@
-[![Build](https://github.com/braidnetworks/loaderkit/actions/workflows/build.yaml/badge.svg)](https://github.com/braidnetworks/loaderkit/actions/workflows/build.yaml)
+[![Build](https://github.com/laverdet/loaderkit/actions/workflows/build-test-release.yaml/badge.svg)](https://github.com/laverdet/loaderkit/actions/workflows/build-test-release.yaml)
 
 🧲 @loaderkit/* - A collection of loaders & utilities
 =====================================================

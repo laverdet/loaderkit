@@ -7,7 +7,6 @@
 	},
 	"scripts": {
 		"clean": "rm -rf dist",
-		"prepare": "npm run -s clean; npx tsc -b",
 		"test": "node --enable-source-maps --test-reporter=spec --test 'dist/__tests__/**/*.js'"
 	},
 	"repository": {

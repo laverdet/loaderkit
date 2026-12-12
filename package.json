@@ -4,6 +4,7 @@
 	"type": "module",
 	"version": "1.0.0",
 	"scripts": {
+		"build": "tsc -b",
 		"clean": "pnpm run -r clean",
 		"lint": "eslint --max-warnings=0 --report-unused-disable-directives ."
 	},
@@ -21,9 +22,9 @@
 	"packageManager": "pnpm@11.17.0",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/braidnetworks/loaderkit.git"
+		"url": "git+https://github.com/laverdet/loaderkit.git"
 	},
 	"author": "https://github.com/laverdet/",
 	"license": "ISC",
-	"homepage": "https://github.com/braidnetworks/loaderkit#readme"
+	"homepage": "https://github.com/laverdet/loaderkit#readme"
 }
